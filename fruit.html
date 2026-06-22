@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>水果健康餐</title>
+
+<style>
+body{
+margin:0;
+font-family:Segoe UI;
+background:#f6fffc;
+}
+
+.home-btn{
+position:fixed;
+top:20px;
+left:20px;
+background:#69c7b0;
+color:white;
+padding:10px 18px;
+border-radius:30px;
+text-decoration:none;
+}
+
+.container{
+max-width:1000px;
+margin:100px auto;
+text-align:center;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+padding:20px;
+}
+
+.card{
+background:white;
+padding:15px;
+border-radius:20px;
+box-shadow:0 10px 25px rgba(0,0,0,.1);
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+
+img{
+width:100%;
+border-radius:15px;
+height:180px;
+object-fit:cover;
+}
+</style>
+</head>
+
+<body>
+
+<a class="home-btn" href="food.html">← 返回饮食页</a>
+
+<div class="container">
+
+<h1>🍎 水果健康餐</h1>
+
+<div class="grid">
+
+<div class="card">
+<img src="images/apple.jpg">
+<h3>苹果</h3>
+<p>促进消化，增强免疫力</p>
+</div>
+
+<div class="card">
+<img src="images/banana.jpg">
+<h3>香蕉</h3>
+<p>补充能量，改善疲劳</p>
+</div>
+
+<div class="card">
+<img src="images/orange.jpg">
+<h3>橙子</h3>
+<p>富含维C，提高抵抗力</p>
+</div>
+
+<div class="card">
+<img src="images/watermelon.jpg">
+<h3>西瓜</h3>
+<p>补水降温，缓解疲劳</p>
+</div>
+
+<div class="card">
+<img src="images/strawberry.jpg">
+<h3>草莓</h3>
+<p>抗氧化，保护皮肤健康</p>
+</div>
+
+<div class="card">
+<img src="images/blueberry.jpg">
+<h3>蓝莓</h3>
+<p>保护视力，提高记忆力</p>
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

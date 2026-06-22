@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>AI体态反应训练游戏</title>
+
+<style>
+body{
+margin:0;
+font-family:Segoe UI;
+background:#f6fffc;
+}
+
+/* 返回首页按钮 */
+.home-btn{
+position:fixed;
+top:20px;
+left:20px;
+background:#69c7b0;
+color:white;
+padding:10px 18px;
+border-radius:30px;
+text-decoration:none;
+font-weight:bold;
+box-shadow:0 6px 20px rgba(0,0,0,.15);
+transition:.3s;
+z-index:999;
+}
+
+.home-btn:hover{
+transform:scale(1.05);
+background:#4aa08b;
+}
+
+/* 游戏主框 */
+.game-box{
+max-width:700px;
+margin:80px auto;
+text-align:center;
+padding:30px;
+background:white;
+border-radius:25px;
+box-shadow:0 10px 30px rgba(0,0,0,.1);
+}
+
+/* 题目 */
+.state{
+font-size:28px;
+margin:30px 0;
+padding:20px;
+border-radius:20px;
+background:#eafff7;
+transition:.3s;
+}
+
+/* 按钮 */
+.btns button{
+padding:15px 25px;
+margin:10px;
+border:none;
+border-radius:20px;
+cursor:pointer;
+font-size:16px;
+transition:.3s;
+}
+
+.good{
+background:#4caf50;
+color:white;
+}
+
+.bad{
+background:#f44336;
+color:white;
+}
+
+.btns button:hover{
+transform:scale(1.05);
+}
+
+/* 分数 */
+.score{
+font-size:22px;
+margin-top:20px;
+}
+
+/* 计时器 */
+.timer{
+font-size:20px;
+color:#ff6600;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- 返回首页 -->
+<a href="index.html" class="home-btn">← 返回首页</a>
+
+<div class="game-box">
+
+<h1>🧠 体态判断训练挑战</h1>
+
+<p class="timer">剩余时间：<span id="time">2</span>s</p>
+
+<div id="question" class="state">准备开始...</div>
+
+<div class="btns">
+<button class="good" onclick="answer(true)">正确 👍</button>
+<button class="bad" onclick="answer(false)">错误 👎</button>
+</div>
+
+<p class="score">得分：<span id="score">0</span></p>
+<p>第 <span id="round">0</span> / 10 关</p>
+
+<h2 id="result"></h2>
+
+</div>
+
+<script>
+
+let score = 0;
+let round = 0;
+let time = 2;
+let timer;
+let currentAnswer = true;
+
+const questions = [
+"坐姿挺直",
+"弯腰驼背",
+"肩膀放松",
+"长期低头",
+"脊柱自然",
+"含胸驼背",
+"站立平衡",
+"脖子前倾",
+"正确深蹲",
+"错误坐姿"
+];
+
+function nextQuestion(){
+
+if(round >= 10){
+endGame();
+return;
+}
+
+round++;
+document.getElementById("round").innerText = round;
+
+currentAnswer = Math.random() > 0.5;
+
+let q = questions[Math.floor(Math.random()*questions.length)];
+
+document.getElementById("question").innerText =
+(currentAnswer ? "" : "") + q;
+
+time = 2;
+startTimer();
+}
+
+function startTimer(){
+clearInterval(timer);
+
+timer = setInterval(()=>{
+time--;
+document.getElementById("time").innerText = time;
+
+if(time <= 0){
+clearInterval(timer);
+answer(false);
+}
+},1000);
+}
+
+function answer(user){
+
+clearInterval(timer);
+
+if(user === currentAnswer){
+score += 10;
+}else{
+score -= 5;
+}
+
+document.getElementById("score").innerText = score;
+
+setTimeout(nextQuestion,500);
+}
+
+function endGame(){
+
+let level = "";
+
+if(score >= 80) level = "S级🔥 专业体态达人";
+else if(score >= 60) level = "A级👍 很不错";
+else if(score >= 40) level = "B级🙂 需要加强";
+else if(score >= 20) level = "C级⚠️ 注意姿势";
+else level = "D级❌ 需要训练";
+
+document.getElementById("question").innerText = "游戏结束";
+document.getElementById("result").innerText =
+"最终得分：" + score + " → " + level;
+}
+
+nextQuestion();
+
+</script>
+
+</body>
+</html>

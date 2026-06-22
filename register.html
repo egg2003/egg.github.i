@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>注册页面</title>
+
+<style>
+body{
+margin:0;
+font-family:Segoe UI;
+background:#f6fffc;
+}
+
+/* ===== 返回首页按钮 ===== */
+.home-btn{
+position:fixed;
+top:20px;
+left:20px;
+background:#69c7b0;
+color:white;
+padding:10px 18px;
+border-radius:30px;
+text-decoration:none;
+font-weight:bold;
+box-shadow:0 6px 20px rgba(0,0,0,.15);
+transition:.3s;
+z-index:999;
+}
+
+.home-btn:hover{
+transform:scale(1.05);
+background:#4aa08b;
+}
+
+/* ===== 注册框 ===== */
+.box{
+max-width:420px;
+margin:120px auto;
+background:white;
+padding:35px;
+border-radius:25px;
+box-shadow:0 10px 30px rgba(0,0,0,.1);
+}
+
+.box h2{
+text-align:center;
+margin-bottom:20px;
+color:#2d6f63;
+}
+
+input{
+width:100%;
+padding:12px;
+margin:10px 0;
+border-radius:12px;
+border:1px solid #ddd;
+outline:none;
+transition:.3s;
+}
+
+input:focus{
+border-color:#69c7b0;
+box-shadow:0 0 6px rgba(105,199,176,.4);
+}
+
+button{
+width:100%;
+padding:12px;
+background:#69c7b0;
+border:none;
+color:white;
+border-radius:12px;
+cursor:pointer;
+font-size:16px;
+transition:.3s;
+}
+
+button:hover{
+background:#4aa08b;
+transform:scale(1.02);
+}
+
+/* ===== Toast提示 ===== */
+.toast{
+position:fixed;
+top:30px;
+left:50%;
+transform:translateX(-50%);
+background:#4caf50;
+color:white;
+padding:12px 22px;
+border-radius:30px;
+box-shadow:0 6px 20px rgba(0,0,0,.2);
+opacity:0;
+transition:.4s;
+pointer-events:none;
+z-index:9999;
+}
+
+.toast.show{
+opacity:1;
+transform:translateX(-50%) translateY(10px);
+}
+</style>
+</head>
+
+<body>
+
+<!-- 返回首页 -->
+<a href="index.html" class="home-btn">← 返回首页</a>
+
+<!-- Toast -->
+<div id="toast" class="toast">注册成功</div>
+
+<!-- 注册框 -->
+<div class="box">
+
+<h2>用户注册</h2>
+
+<input type="text" placeholder="用户名">
+<input type="email" placeholder="邮箱">
+<input type="password" placeholder="密码">
+
+<button onclick="register()">注册</button>
+
+<p style="text-align:center;margin-top:10px;">
+<a href="login.html">已有账号？去登录</a>
+</p>
+
+</div>
+
+<script>
+function register(){
+
+let toast=document.getElementById("toast");
+
+toast.classList.add("show");
+
+/* 注册成功后 */
+setTimeout(()=>{
+toast.classList.remove("show");
+window.location.href="index.html";
+},1500);
+}
+</script>
+
+</body>
+</html>
